@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Loan EMI Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#1e3c72,#2a5298);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: gold;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: yellow;
+        }
+    </style>
+</head>
+
+<body onload="initMessage()">
+
+<h2>Bank Loan EMI Calculator</h2>
+
+<div class="container">
+
+    <form onsubmit="calculateEMI(event)">
+
+        <input type="number" id="loanAmount" placeholder="Loan Amount (P)" required>
+
+        <input type="number" id="interestRate" placeholder="Annual Interest Rate (%)" required onkeyup="livePreview()">
+
+        <input type="number" id="tenure" placeholder="Tenure (Months)" required>
+
+        <button type="submit" onclick="buttonClicked()">Calculate EMI</button>
+
+    </form>
+
+    <h3 id="result"></h3>
+
+</div>
+
+<script>
+
+/* TC06 - onload event */
+function initMessage(){
+    console.log("EMI Calculator Loaded Successfully");
+}
+
+/* TC04 - onclick + onkeyup */
+function buttonClicked(){
+    console.log("Button Clicked");
+}
+
+function livePreview(){
+    console.log("Interest rate typing...");
+}
+
+/* TC01 - getElementById */
+function calculateEMI(event){
+    event.preventDefault();
+
+    let P = document.getElementById("loanAmount").value;
+    let annualRate = document.getElementById("interestRate").value;
+    let N = document.getElementById("tenure").value;
+
+    P = parseFloat(P);
+    annualRate = parseFloat(annualRate);
+    N = parseFloat(N);
+
+    let R = annualRate / 12 / 100;
+
+    let EMI = (P * R * Math.pow(1+R, N)) / (Math.pow(1+R, N) - 1);
+
+    document.getElementById("result").innerHTML =
+        "Monthly EMI: ₹ " + EMI.toFixed(2);
+}
+
+/* TC02 - getElementsByClassName + querySelectorAll */
+let inputs = document.querySelectorAll("input");
+inputs.forEach(input => {
+    input.addEventListener("focus", function(){
+        this.style.background = "#f0f8ff";
+    });
+});
+
+/* TC03 - getElementsByTagName */
+let allInputs = document.getElementsByTagName("input");
+console.log("Total input fields:", allInputs.length);
+
+</script>
+
+</body>
+</html>
