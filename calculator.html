@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Calculator</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f4f4f4; }
+        .container { background: #eee; padding: 20px; border: 1px solid #ccc; width: 450px; text-align: center; }
+        input { padding: 10px; margin: 10px; width: 180px; border: 1px solid #999; }
+        .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+        button { padding: 10px; width: 100px; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .op-btn { background-color: #337ab7; } /* Blue */
+        .clear-btn { background-color: #d9534f; width: 100px; } /* Red */
+        #result { width: 310px; background: white; text-align: left; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Simple calculator</h1>
+   
+    <input type="number" id="num1" placeholder="NUMBER e.g. 1337">
+    <input type="number" id="num2" placeholder="NUMBER e.g. 2108">
+
+    <div class="btn-group">
+        <button class="op-btn" onclick="calculate('+')">+ Add</button>
+        <button class="op-btn" onclick="calculate('-')">- Subtract</button>
+        <button class="op-btn" onclick="calculate('/')">/ Divide</button>
+        <button class="op-btn" onclick="calculate('*')">* Multiply</button>
+    </div>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+        <input type="text" id="result" readonly placeholder="Result">
+        <button class="clear-btn" onclick="clearFields()">Clear</button>
+    </div>
+</div>
+
+<script>
+    function calculate(operator) {
+        const n1 = parseFloat(document.getElementById('num1').value);
+        const n2 = parseFloat(document.getElementById('num2').value);
+        let res = 0;
+
+        if (isNaN(n1) || isNaN(n2)) {
+            alert("Please enter both numbers");
+            return;
+        }
+
+        if (operator === '+') res = n1 + n2;
+        if (operator === '-') res = n1 - n2;
+        if (operator === '*') res = n1 * n2;
+        if (operator === '/') res = n1 / n2;
+
+        document.getElementById('result').value = "Result: " + res;
+    }
+
+    function clearFields() {
+        document.getElementById('num1').value = "";
+        document.getElementById('num2').value = "";
+        document.getElementById('result').value = "";
+    }
+</script>
+
+</body>
+</html>
